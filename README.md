@@ -1,128 +1,120 @@
-# 💳 SubTrack – Smart Subscription Management System
+# SubTrack – Smart Subscription Management System
 
-A full-stack web application designed to help users manage their subscriptions, monitor recurring expenses, track renewal dates, and make smarter financial decisions.
+A modern full-stack web application that helps users manage their subscriptions, monitor recurring expenses, track renewal dates, and make smarter financial decisions.
 
-SubTrack provides a centralized dashboard where users can organize their subscriptions, manage monthly budgets, analyze spending patterns, and receive renewal reminders.
+## Overview
 
-## 🚀 Features
+SubTrack is designed to simplify subscription management by providing a centralized dashboard where users can add, organize, and monitor their recurring subscriptions.
 
-### 🔐 User Authentication
+It helps users understand their monthly and yearly subscription expenses, manage budgets, receive renewal reminders, and identify potential savings.
+
+## Features
+
+### 1. User Authentication
 - User registration and login.
 - Secure password hashing using bcrypt.
 - JWT-based authentication.
-- Profile management.
-- Profile picture upload.
-- Change password functionality.
+- Protected routes and user-specific data.
 
-### 💳 Subscription Management
-- Add new subscriptions.
-- Edit and delete subscriptions.
+### 2. Subscription Management
+- Add, edit, and delete subscriptions.
 - Pause and resume subscriptions.
-- Manage subscription categories.
+- Organize subscriptions by category.
 - Track billing cycles: Monthly, Quarterly, and Yearly.
-- Set renewal dates and reminder preferences.
-- Search and filter subscriptions.
+- Monitor upcoming renewal dates.
 
-### 📊 Dashboard & Analytics
+### 3. Interactive Dashboard
 - View total subscriptions.
-- Monitor monthly recurring expenses.
-- Calculate yearly subscription expenses.
-- Visualize subscription spending using charts.
-- View category-wise spending breakdown.
-- Track upcoming renewals.
+- Track estimated monthly and yearly spending.
+- View active, paused, and cancelled subscriptions.
+- Monitor upcoming renewals.
 
-### 🔔 Notification System
-- Renewal notifications based on subscription dates.
-- Customizable reminder days.
-- Unread notification count.
-- Mark individual notifications as read.
-- Mark all notifications as read.
+### 4. Analytics and Reports
+- Visualize subscription expenses using charts.
+- Analyze spending by category.
+- Export subscription information as CSV.
+- Generate downloadable PDF reports using the browser's print functionality.
 
-### 💰 Monthly Budget Manager
+### 5. Budget Manager
 - Set a monthly subscription budget.
-- Track monthly subscription expenses.
-- View remaining budget.
-- Monitor budget utilization.
+- Track estimated monthly spending.
+- Monitor remaining budget.
 - Receive warnings when spending approaches or exceeds the budget.
 
-### 🧠 Smart Subscription Insights
+### 6. Smart Insights
 - Identify the most expensive subscription.
-- Estimate potential yearly savings from selected subscriptions.
-- View category-wise spending insights.
-- Get smart recommendations to manage recurring expenses.
+- Analyze category-wise spending.
+- Calculate potential yearly savings from selected subscriptions.
 
-### 📥 Reports & Downloads
-- Export subscription reports in CSV format.
-- Generate PDF reports.
-- View subscription details and spending summaries.
+### 7. Renewal Notifications
+- View upcoming subscription renewal reminders.
+- Configure reminder days for individual subscriptions.
+- Track unread notifications.
+- Mark notifications as read.
 
-### 📱 Responsive Design
-- Modern and user-friendly interface.
-- Responsive dashboard layout.
+### 8. Profile and Settings
+- Update profile information.
+- Upload a profile picture.
+- Change account password.
+- Permanently delete an account with password verification.
+
+### 9. Responsive User Interface
+- Modern dark-themed dashboard.
 - Sidebar navigation.
-- Designed for desktop and mobile screens.
+- Responsive layout for desktop and mobile devices.
 
-## 🛠️ Technologies Used
+## Technology Stack
 
-| Technology | Purpose |
+| Layer | Technologies |
 |---|---|
-| React.js | Frontend development |
-| Node.js | Backend runtime |
-| Express.js | REST API development |
-| MongoDB | Database |
-| Mongoose | Database modeling |
-| JavaScript | Application logic |
-| JWT | Authentication |
-| bcrypt | Password hashing |
-| Recharts | Analytics and charts |
-| CSS | Styling and responsive design |
-| Git & GitHub | Version control |
+| Frontend | React.js, Vite, JavaScript, CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB |
+| ODM | Mongoose |
+| Authentication | JWT, bcrypt |
+| Charts | Recharts |
+| API Communication | Fetch API |
+| Version Control | Git, GitHub |
 
-## 🏗️ Project Architecture
+## Project Architecture
 
 ```text
 SubTrack/
 │
 ├── backend/
-│   ├── config/
-│   │   └── db.js
 │   ├── controllers/
-│   │   ├── authController.js
-│   │   ├── budgetController.js
-│   │   └── subscriptionController.js
 │   ├── middleware/
-│   │   └── authMiddleware.js
 │   ├── models/
-│   │   ├── User.js
-│   │   └── Subscription.js
 │   ├── routes/
-│   │   ├── authRoutes.js
-│   │   ├── budgetRoutes.js
-│   │   └── subscriptionRoutes.js
-│   ├── server.js
-│   └── package.json
+│   ├── .env
+│   ├── package.json
+│   └── server.js
 │
 ├── frontend/
-│   ├── public/
 │   ├── src/
-│   │   ├── assets/
 │   │   ├── App.jsx
-│   │   ├── Analytics.jsx
-│   │   ├── Layout.jsx
-│   │   ├── Sidebar.jsx
 │   │   ├── App.css
-│   │   ├── index.css
-│   │   └── main.jsx
+│   │   ├── Analytics.jsx
+│   │   └── Layout.jsx
+│   ├── public/
 │   ├── package.json
 │   └── index.html
 │
-├── .gitignore
 └── README.md
 ```
 
-## ⚙️ Installation and Setup
+*Note: This is a simplified overview of the project structure.*
 
-Follow these steps to run SubTrack locally.
+## Installation and Setup
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Node.js and npm
+- MongoDB
+- Git
+- Visual Studio Code
 
 ### 1. Clone the Repository
 
@@ -130,49 +122,43 @@ Follow these steps to run SubTrack locally.
 git clone https://github.com/singh459/SubTrack.git
 ```
 
-### 2. Navigate to the Project
+Navigate to the project directory:
 
 ```bash
 cd SubTrack
 ```
 
-### 3. Set Up the Backend
+### 2. Backend Setup
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file inside the `backend` folder:
+Create a `.env` file inside the backend folder:
 
 ```env
 PORT=5000
-MONGO_URI=mongodb://127.0.0.1:27017/subtrack
-JWT_SECRET=your_secret_key
+MONGO_URI=mongodb://127.0.0.1:27018/subtrack
+JWT_SECRET=your_secure_secret_key
 ```
 
-Make sure MongoDB is running before starting the backend.
-
-Start the backend:
+Start the backend server:
 
 ```bash
 npm run dev
 ```
 
-The backend will run at:
+### 3. Frontend Setup
 
-`http://localhost:5000`
-
-### 4. Set Up the Frontend
-
-Open a new terminal:
+Open another terminal:
 
 ```bash
-cd SubTrack/frontend
+cd frontend
 npm install
 ```
 
-Create a `.env` file inside the `frontend` folder:
+Create a `.env` file inside the frontend folder:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
@@ -184,77 +170,55 @@ Start the frontend:
 npm run dev
 ```
 
-Open the application in your browser:
+### 4. Open the Application
 
-`http://localhost:5173`
+Visit:
 
-## 🗄️ Database
+```text
+http://localhost:5173/
+```
 
-SubTrack uses MongoDB to store application data.
+Make sure MongoDB and the backend server are running before using the application.
 
-The main collections are:
+## Database
 
-**Users**
-- Name
-- Email
-- Password (hashed)
-- Profile picture
-- Monthly budget
+SubTrack uses MongoDB with Mongoose for data storage.
 
-**Subscriptions**
-- User ID
-- Subscription name
-- Amount
-- Billing cycle
-- Category
-- Start date
-- Next renewal date
-- Status
-- Reminder days
+The database stores:
+- User account information.
+- Subscription details.
+- Monthly budget information.
+- Profile information.
 
-Mongoose is used to define schemas and interact with MongoDB.
+Each user's subscriptions and budget are associated with their account.
 
-## 🧮 Expense Calculation
-
-SubTrack calculates estimated monthly expenses based on the selected billing cycle.
-
-- Monthly: Amount ÷ 1
-- Quarterly: Amount ÷ 3
-- Yearly: Amount ÷ 12
-
-Estimated yearly expense = Monthly equivalent × 12.
-
-These calculations help users understand their recurring subscription commitments.
-
-## 🔒 Security
+## Security
 
 - Passwords are hashed using bcrypt.
-- JWT is used to authenticate protected routes.
+- JWT tokens are used for authentication.
+- Protected API routes prevent unauthorized access.
+- User-specific data access is enforced through authentication.
+- Account deletion requires password verification.
 - Environment variables are used for sensitive configuration.
-- `.env` files and `node_modules` are excluded through `.gitignore`.
 
-## 🎯 Project Objective
+## Future Enhancements
 
-The main objective of SubTrack is to help users gain better control over their recurring subscription expenses.
-
-With multiple subscriptions across entertainment, music, education, fitness, software, and other categories, users may lose track of their spending and renewal dates.
-
-SubTrack solves this problem by providing one platform to manage subscriptions, monitor expenses, set budgets, and identify potential savings.
-
-## 🔮 Future Enhancements
-
-- Email and push notification integration.
-- Cloud deployment and hosting.
+- Automatic subscription payment tracking.
+- Email and push notifications.
+- Subscription recommendations.
 - Advanced spending predictions.
-- Subscription usage tracking.
-- More detailed financial reports.
+- Integration with payment platforms.
 
-## 👩‍💻 Developed By
+## Project Objective
 
-**SubTrack – Smart Subscription Management System**
+The main objective of SubTrack is to provide a simple and effective platform for managing recurring subscriptions, controlling subscription expenses, and improving financial awareness.
 
-Developed as a full-stack React lab project using React.js, Node.js, Express.js, and MongoDB.
+## Author
 
-## 📄 License
+**Shreya Singh**
 
-This project is developed for educational purposes.
+GitHub: [@singh459](https://github.com/singh459)
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
