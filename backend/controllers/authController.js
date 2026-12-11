@@ -1,5 +1,6 @@
 
 const User = require("../models/User");
+const Subscription = require("../models/Subscription");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
@@ -213,6 +214,13 @@ const changePassword = async (req, res) => {
 
         const user = await User.findById(req.user._id);
 
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            });
+        }
+
         const isMatch = await bcrypt.compare(
             currentPassword,
             user.password
@@ -287,11 +295,66 @@ const uploadProfilePicture = async (req, res) => {
     }
 };
 
+// DELETE ACCOUNT
+const deleteAccount = async (req, res) => {
+    try {
+        const { password } = req.body;
+
+        if (!password) {
+            return res.status(400).json({
+                success: false,
+                message: "Please enter your password to delete your account"
+            });
+        }
+
+        const user = await User.findById(req.user._id);
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            });
+        }
+
+        const isMatch = await bcrypt.compare(
+            password,
+            user.password
+        );
+
+        if (!isMatch) {
+            return res.status(400).json({
+                success: false,
+                message: "Incorrect password. Account deletion cancelled."
+            });
+        }
+
+        // Delete all subscriptions belonging to this user
+        await Subscription.deleteMany({
+            userId: user._id
+        });
+
+        // Delete the user account
+        await User.findByIdAndDelete(user._id);
+
+        res.status(200).json({
+            success: true,
+            message: "Your account and associated subscriptions have been deleted successfully"
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
 module.exports = {
     registerUser,
     loginUser,
     getMe,
     updateProfile,
     changePassword,
-    uploadProfilePicture
+    uploadProfilePicture,
+    deleteAccount
 };

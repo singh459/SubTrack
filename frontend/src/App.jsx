@@ -191,6 +191,32 @@ const styles = `
 .password-section h3 {margin-bottom:7px;}
 .password-section > p {color:#aaa3bd;font-size:13px;margin-bottom:18px;}
 .profile-password-input {margin-bottom:15px;}
+.danger-zone {
+  background:#28151f;
+  border:1px solid #743448;
+  border-radius:13px;
+  padding:20px;
+  margin-top:20px;
+}
+.danger-zone h3 {
+  color:#ff9aaa;
+  margin:0 0 10px;
+}
+.danger-zone > p {
+  color:#c5a5ae;
+  font-size:13px;
+  line-height:1.7;
+  margin-bottom:20px;
+}
+.danger-zone .dash-field label {
+  color:#e8c5ce;
+}
+.danger-zone .dash-field input {
+  border-color:#743448;
+}
+.danger-zone button:hover {
+  background:#b83250 !important;
+}
 .notification-wrapper {position:relative;}
 .notification-bell {
   position:relative;width:43px;height:43px;display:flex;align-items:center;
@@ -310,6 +336,11 @@ function App() {
   const [passwordMessage, setPasswordMessage] = useState("");
   const [passwordSuccess, setPasswordSuccess] = useState("");
   const [passwordSaving, setPasswordSaving] = useState(false);
+
+  // Account deletion states
+  const [deletePassword, setDeletePassword] = useState("");
+  const [deleteMessage, setDeleteMessage] = useState("");
+  const [deleteSaving, setDeleteSaving] = useState(false);
 
   const [notificationOpen, setNotificationOpen] = useState(false);
   const [readNotificationIds, setReadNotificationIds] = useState([]);
@@ -572,6 +603,8 @@ function App() {
     setConfirmPassword("");
     setPasswordMessage("");
     setPasswordSuccess("");
+    setDeletePassword("");
+    setDeleteMessage("");
     setNotificationOpen(false);
     setPage("profile");
   };
@@ -682,6 +715,52 @@ function App() {
       setPasswordMessage(error.message || "Unable to change password");
     } finally {
       setPasswordSaving(false);
+    }
+  };
+
+  // Permanently delete the logged-in account and its subscriptions.
+  const handleDeleteAccount = async (e) => {
+    e.preventDefault();
+    setDeleteMessage("");
+
+    if (!deletePassword.trim()) {
+      setDeleteMessage("Please enter your current password.");
+      return;
+    }
+
+    const confirmed = window.confirm(
+      "Are you sure you want to permanently delete your SubTrack account and all associated subscriptions? This action cannot be undone."
+    );
+
+    if (!confirmed) return;
+
+    setDeleteSaving(true);
+
+    try {
+      const response = await fetch(`${API_URL}/auth/delete-account`, {
+        method: "DELETE",
+        headers: authHeaders(),
+        body: JSON.stringify({ password: deletePassword })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Could not delete your account.");
+      }
+
+      localStorage.removeItem(getNotificationStorageKey());
+
+      window.alert(
+        data.message || "Your account has been deleted successfully."
+      );
+
+      setDeletePassword("");
+      logout();
+    } catch (error) {
+      setDeleteMessage(error.message || "Unable to delete your account.");
+    } finally {
+      setDeleteSaving(false);
     }
   };
 
@@ -1336,6 +1415,53 @@ function App() {
           {passwordSaving ? "Updating..." : "Update Password"}
         </button>
       </form>
+
+      {/* Account deletion section */}
+      <hr className="profile-divider" />
+
+      <div className="danger-zone">
+        <h3>⚠️ Danger Zone</h3>
+
+        <p>
+          Permanently delete your SubTrack account. This will also delete
+          all subscriptions associated with your account. This action cannot
+          be undone.
+        </p>
+
+        <form onSubmit={handleDeleteAccount}>
+          <div className="dash-field">
+            <label>Confirm Your Current Password</label>
+            <input
+              type="password"
+              value={deletePassword}
+              onChange={e => {
+                setDeletePassword(e.target.value);
+                setDeleteMessage("");
+              }}
+              placeholder="Enter your current password"
+              autoComplete="current-password"
+              required
+            />
+          </div>
+
+          {deleteMessage && (
+            <p className="dash-message">{deleteMessage}</p>
+          )}
+
+          <button
+            className="dash-btn"
+            type="submit"
+            disabled={deleteSaving}
+            style={{
+              background: "#8f263d",
+              color: "white",
+              marginTop: 15
+            }}
+          >
+            {deleteSaving ? "Deleting Account..." : "Permanently Delete My Account"}
+          </button>
+        </form>
+      </div>
     </section>
   );
 
